@@ -7,7 +7,7 @@ const playlistUrls = [
 ]
 
 
-export const revalidate = 60 * 60; // 1 hour
+export const revalidate = 3600; // 1 hour
 
 type Playlist = {
   title: string;
