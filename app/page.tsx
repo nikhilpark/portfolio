@@ -4,6 +4,7 @@ import { SocialLinks } from '@/components/social-links'
 import { NowPlaying } from '@/components/now-playing'
 import { Playlists } from '@/components/playlists'
 import { RecentlyWatched } from '@/components/recently-watched'
+import { ContactEmail } from '@/components/contact-email'
 import { profile } from '@/lib/profile'
 
 export default function Page() {
@@ -37,10 +38,16 @@ export default function Page() {
         </header>
 
  
+        {/* Contact */}
+   
 
         {/* Links */}
         <section aria-label="Links" className="flex-1">
           <SocialLinks />
+        </section>
+
+        <section aria-label="Contact" className="pt-2">
+          <ContactEmail />
         </section>
 
        {/* Live activity */}

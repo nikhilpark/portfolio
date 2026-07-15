@@ -54,3 +54,6 @@ export const socialLinks: SocialLink[] = [
     href: 'https://github.com/nikhilpark',
   },
 ]
+
+export const contactEmail = 'nikhil.nklp@gmail.com'
+
