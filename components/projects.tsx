@@ -1,120 +1,36 @@
-'use client'
+import { ArrowUpRight, Code2 } from 'lucide-react'
+import { cms } from '@/lib/cms'
 
-import { FolderGit, GitCommitHorizontal, ExternalLink } from 'lucide-react'
+export async function Projects() {
+  const projects = (await cms.getEntries('projects'))
+    .filter((project) => project.data.status === 'published')
+    .sort((a, b) => Number(b.data.year) - Number(a.data.year))
 
-type ProjectLink = {
-  label: string
-  href: string
-  type: 'live' | 'code'
-}
-
-type Project = {
-  name: string
-  tagline: string
-  description: string
-  tags: string[]
-  links: ProjectLink[]
-}
-
-const projects: Project[] = [
-  {
-    name: 'Fork8',
-    tagline: 'Track your meals by just typing what you ate',
-    description:
-      'Type something like “2 rotis and dal” and Fork8 works out the calories, protein, carbs and vitamins for you. You can review and tweak everything before it’s saved, and if it doesn’t recognise a food, it searches for it.',
-    tags: ['Next.js', 'Supabase', 'AI'],
-    links: [
-      { label: 'Live site', href: 'https://fork8.nikhilpark.com', type: 'live' },
-      { label: 'Code', href: 'https://github.com/nikhilpark/fork8', type: 'code' },
-    ],
-  },
-  {
-    name: 'BrewEdge',
-    tagline: 'A recipe-sharing community for coffee lovers',
-    description:
-      'Log how you brew your coffee, from grind size to water temperature, and share it with others. You can “fork” someone else’s recipe to make your own tweak, with a visible trail back to the original. Follow other brewers and watch ratings update live.',
-    tags: ['Next.js', 'Express', 'MongoDB'],
-    links: [
-      { label: 'Live site', href: 'https://brewedge.coffee', type: 'live' },
-      {
-        label: 'Frontend',
-        href: 'https://github.com/nikhilpark/brewedge-webapp',
-        type: 'code',
-      },
-      {
-        label: 'Backend',
-        href: 'https://github.com/nikhilpark/brew-edge-backend',
-        type: 'code',
-      },
-    ],
-  },
-]
-
-export function Projects() {
   return (
-    <div className="glass rounded-2xl p-4">
-      <div className="mb-4 flex items-center gap-2">
-        <FolderGit className="size-3.5 text-primary" />
-
-        <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-          Live Projects
-        </span>
-
-        <span className="ml-auto font-mono text-[11px] text-muted-foreground/70">
-          {String(projects.length).padStart(2, '0')}
-        </span>
-      </div>
-
-      <div className="flex flex-col gap-3">
-        {projects.map((project) => (
-          <article
-            key={project.name}
-            className="group rounded-xl border border-border p-3.5 transition-colors hover:bg-secondary/50"
-          >
-            <h3 className="text-sm font-medium transition-colors group-hover:text-primary">
-              {project.name}
-            </h3>
-
-            <p className="mt-0.5 text-xs text-foreground/80">
-              {project.tagline}
-            </p>
-
-            <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
-              {project.description}
-            </p>
-
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full bg-secondary px-2 py-0.5 font-mono text-[10px] tracking-wide text-muted-foreground"
-                >
-                  {tag}
-                </span>
-              ))}
+    <div className="grid gap-5 lg:grid-cols-2">
+      {projects.map((project, index) => (
+        <article key={project.slug} className={`project-panel group flex min-h-[420px] flex-col justify-between overflow-hidden border border-border p-6 sm:min-h-[510px] sm:p-9 ${index % 2 === 1 ? 'lg:translate-y-14' : ''}`}>
+          <div className="flex items-start justify-between gap-4">
+            <span className="eyebrow">{project.data.category} / {project.data.year}</span>
+            <span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
+          </div>
+          <div className="project-title-stage relative flex flex-1 flex-col justify-center py-10">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">{project.data.description}</p>
+            <h3 className="mt-5 text-[clamp(3.5rem,9vw,7rem)] font-medium leading-[0.82] tracking-[-0.08em] transition-transform duration-500 group-hover:translate-x-2">{project.title}<span className="text-primary">.</span></h3>
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground">{project.data.tagline}</p>
+          </div>
+          <div className="flex flex-col gap-5 border-t border-border pt-5 sm:flex-row sm:items-end sm:justify-between">
+            <ul className="flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
+              {project.data.stack.map((technology) => <li key={technology} className="rounded-full border border-border px-3 py-1 font-mono text-[10px] text-muted-foreground">{technology}</li>)}
+            </ul>
+            <div className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.12em]">
+              {project.data.liveUrl && <a href={project.data.liveUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 transition-colors hover:text-primary">Visit <ArrowUpRight className="size-3.5" /></a>}
+              {project.data.sourceUrl && <a href={project.data.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} source code`} className="transition-colors hover:text-primary"><Code2 className="size-4" /></a>}
             </div>
-
-            <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-3">
-              {project.links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-primary"
-                >
-                  {link.type === 'live' ? (
-                    <ExternalLink className="size-3" />
-                  ) : (
-                    <GitCommitHorizontal className="size-3" />
-                  )}
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
+          </div>
+        </article>
+      ))}
+      {projects.length === 0 && <p className="text-muted-foreground">New work is on the way.</p>}
     </div>
   )
 }

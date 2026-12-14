@@ -14,15 +14,15 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Nikhilpark',
+  title: 'Nikhil Park — Independent Developer & Product Thinker',
   description:
-    'Nikhilpark — links, music, films and everything in between. Follow along.',
+    'The personal portfolio of Nikhil Park: thoughtful digital products, selected work, music, films, and links to find him elsewhere.',
   generator: 'v0.app',
 }
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#0b0d12',
+  themeColor: '#111b25',
 }
 
 export default function RootLayout({
@@ -31,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable} scroll-smooth `}>
+    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable} scroll-smooth bg-background`}>
       <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
