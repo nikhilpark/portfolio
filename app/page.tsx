@@ -5,6 +5,7 @@ import { NowPlaying } from '@/components/now-playing'
 import { Playlists } from '@/components/playlists'
 import { RecentlyWatched } from '@/components/recently-watched'
 import { ContactEmail } from '@/components/contact-email'
+import { Projects } from '@/components/projects'
 import { profile } from '@/lib/profile'
 
 export default function Page() {
@@ -49,6 +50,11 @@ export default function Page() {
         <section aria-label="Contact" className="pt-2">
           <ContactEmail />
         </section>
+
+        <section aria-label="Projects" className="pt-2">
+          <Projects />
+        </section>
+
 
        {/* Live activity */}
        <section aria-label="Live activity" className="grid gap-3">
